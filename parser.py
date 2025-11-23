@@ -5,6 +5,9 @@ URL = "https://quotes.toscrape.com"
 
 
 def get_quotes_from_web():
+    print(f"Парсинг сайта {URL}...")
+    response = requests.get(URL)
+
     """
     Функция должна:
     1. Сделать GET-запрос по адресу URL.
@@ -18,12 +21,29 @@ def get_quotes_from_web():
        [{"text": "Цитата 1", "author": "Автор 1"}, ...]
     """
 
+    if response.status_code != 200:
+        print("Ошибка подключения")
+        return []
+    
+    soup = BeautifulSoup(response.text, "html.main")
+
+    quote_cards = soup.find_all("div", class_="quote")
+
+    quotes = []
+
+    for quote in quote_cards:
+        text = quote.find("span", class_="text")
+        author = quote.find("small", class_="author")
+        quotes.append({"text": text, "author": author})
+
+    return quotes
+
     # =================================================================================
     # ЗАДАНИЕ 2: Реализуйте логику парсинга
     # [Если сложно - см. файл hints/2_parser_hint.txt]
     # =================================================================================
 
-    print(f"Парсинг сайта {URL}...")
+
 
     # Ваш код здесь
 

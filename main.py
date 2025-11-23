@@ -26,6 +26,7 @@ def get_db():
 
 @app.get("/")
 def home_page(request: Request, db: Session = Depends(get_db)):
+    all_quotes = db.query(Quote).all()
     """
     Главная страница.
     Задачи:
@@ -46,6 +47,18 @@ def home_page(request: Request, db: Session = Depends(get_db)):
 
 @app.get("/parse")
 def parse_data(db: Session = Depends(get_db)):
+    data = get_quotes_from_web()
+
+    for quote in data:
+        new_quote = Quote(
+            text=quote["text"],
+            author=quote["author"]
+            )
+        db.add(new_quote)
+    
+    db.commit()
+    return RedirectResponse(url="/", status_code=303)
+
     """
     Роут для кнопки 'Обновить'.
     Задачи:
@@ -62,12 +75,13 @@ def parse_data(db: Session = Depends(get_db)):
 
     # Ваш код здесь
 
-    return RedirectResponse(url="/", status_code=303)
+
 
 
 # =================================================================================
 # БЛОК ЗАПУСКА
 # =================================================================================
+
 if __name__ == "__main__":
     print("Запуск сервера...")
     # reload=True позволяет серверу перезагружаться при сохранении кода

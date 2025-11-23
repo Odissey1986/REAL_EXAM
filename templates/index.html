@@ -14,8 +14,10 @@
 -->
 
 <!-- Напишите extends здесь -->
+{% extends "base.html" %}
 
 <!-- Напишите block content здесь -->
+{% block content %}
 
     <div class="text-center py-3">
         <h1>Библиотека цитат</h1>
@@ -23,22 +25,23 @@
     </div>
 
     <div class="row mt-4">
-        
+
         <!-- НАЧАЛО ЦИКЛА (напишите код здесь) -->
-        
+        {% for quote in quotes %}
             <div class="col-md-6 mb-3">
                 <div class="card h-100">
                     <div class="card-body">
                         <blockquote class="blockquote mb-0">
-                            <p>Текст цитаты должен быть тут</p>
-                            <footer class="blockquote-footer">Автор тут</footer>
+                            <p>{% text %}</p>
+                            <footer class="blockquote-footer">{% author %}</footer>
                         </blockquote>
                     </div>
                 </div>
             </div>
-            
+        {% endfor %}
         <!-- КОНЕЦ ЦИКЛА -->
-        
+
     </div>
 
 <!-- Закройте block content здесь -->
+{% endblock %}
